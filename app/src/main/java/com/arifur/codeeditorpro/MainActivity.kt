@@ -183,6 +183,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         editor.setText(FileManager.readFileContent(this, file.uri))
+        TagAutoCloser.attach(editor)
         currentFileUri = file.uri
         saveLastFile(file.uri)
 

@@ -10,6 +10,8 @@ import io.github.rosemoe.sora.text.CharPosition
 import io.github.rosemoe.sora.text.Content
 import io.github.rosemoe.sora.text.ContentReference
 import io.github.rosemoe.sora.lang.styling.Styles
+import io.github.rosemoe.sora.widget.SymbolPairMatch
+import io.github.rosemoe.sora.widget.SymbolPairMatch.SymbolPair
 
 object Keywords {
     val HTML = arrayOf(
@@ -42,8 +44,22 @@ open class BaseCustomLanguage(private val keywords: Array<String>, private val t
         publisher: CompletionPublisher,
         extra: Bundle
     ) {
+        val line = content.getLine(position.line)
+        val column = position.column
+        
+        if (column == 0) return
+        
+        val lastChar = line[column - 1]
+        
+        // যদি কার্সরের আগে স্পেস থাকে বা এটি ক্লোজিং ট্যাগ শেষ হওয়ার চিহ্ন (>) হয়, তবে সাজেশন দেখাবো না
+        if (lastChar.isWhitespace() || lastChar == '>') return
+
         val prefix = computePrefix(content, position)
         
+        // প্রিফিক্স খালি হলে সাজেশন দেখানোর দরকার নেই, 
+        // তবে যদি সর্বশেষ ক্যারেক্টার '<' হয় তবে আমরা সব ট্যাগ দেখাবো
+        if (prefix.isEmpty() && lastChar != '<') return
+
         for (keyword in keywords) {
             if (keyword.startsWith(prefix, ignoreCase = true)) {
                 publisher.addItem(SimpleCompletionItem(keyword, type, prefix.length, keyword))
@@ -53,6 +69,16 @@ open class BaseCustomLanguage(private val keywords: Array<String>, private val t
 
     override fun getNewlineHandlers(): Array<NewlineHandler> {
         return arrayOf(IndentHandler(), BraceHandler())
+    }
+
+    override fun getSymbolPairs(): SymbolPairMatch {
+        return SymbolPairMatch().apply {
+            putPair('{', SymbolPair("{", "}"))
+            putPair('(', SymbolPair("(", ")"))
+            putPair('[', SymbolPair("[", "]"))
+            putPair('"', SymbolPair("\"", "\""))
+            putPair('\'', SymbolPair("'", "'"))
+        }
     }
 
     private fun computePrefix(content: ContentReference, position: CharPosition): String {
@@ -66,7 +92,7 @@ open class BaseCustomLanguage(private val keywords: Array<String>, private val t
     }
 
     private fun isIdentifierPart(c: Char): Boolean {
-        return Character.isJavaIdentifierPart(c) || c == '-' || c == '<'
+        return Character.isJavaIdentifierPart(c) || c == '-'
     }
 }
 
