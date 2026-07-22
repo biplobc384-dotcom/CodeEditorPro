@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_undo"
+        android:icon="@android:drawable/ic_menu_revert"
+        android:title="Undo" />
+    <item
+        android:id="@+id/menu_redo"
+        android:title="Redo" />
+    <item
+        android:id="@+id/menu_select_all"
+        android:title="Select All" />
+    <item
+        android:id="@+id/menu_paste"
+        android:title="Paste" />
+    <item
+        android:id="@+id/menu_insert_color"
+        android:title="Insert Color" />
+    <item
+        android:id="@+id/menu_format"
+        android:title="Format Code" />
+    <item
+        android:id="@+id/menu_settings"
+        android:title="Settings" />
+</menu>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:background="#F5F5F5"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:elevation="8dp">
+
+    <!-- আইকনগুলো সমান দূরত্বে বসানোর জন্য layout_weight="1" ব্যবহার করা হয়েছে -->
+    <ImageButton
+        android:id="@+id/btn_bottom_folder"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_menu_agenda"
+        app:tint="#777777" />
+
+    <ImageButton
+        android:id="@+id/btn_bottom_undo"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_menu_revert"
+        app:tint="#777777" />
+
+    <ImageButton
+        android:id="@+id/btn_bottom_redo"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_menu_revert"
+        android:scaleX="-1"
+        app:tint="#777777" />
+
+    <ImageButton
+        android:id="@+id/btn_bottom_search"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_menu_search"
+        app:tint="#777777" />
+
+    <!-- আপনার ছবির মতো আরো আইকন (Left, Right, Save, Close) যোগ করা হলো -->
+    <ImageButton
+        android:id="@+id/btn_bottom_left"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_media_previous"
+        app:tint="#777777" />
+
+    <ImageButton
+        android:id="@+id/btn_bottom_right"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_media_next"
+        app:tint="#777777" />
+
+    <ImageButton
+        android:id="@+id/btn_bottom_save"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_menu_save"
+        app:tint="#777777" />
+
+    <ImageButton
+        android:id="@+id/btn_bottom_close"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="#777777" />
+
+</LinearLayout>

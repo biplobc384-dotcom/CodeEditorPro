@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menu_new"
+        android:icon="@android:drawable/ic_menu_add"
+        android:title="New File" />
+    <item
+        android:id="@+id/menu_new_folder"
+        android:title="New Folder" />
+
+    <item
+        android:id="@+id/menu_open"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="Open" />
+    <item
+        android:id="@+id/menu_open_saf"
+        android:title="Open (SAF)" />
+    <item
+        android:id="@+id/menu_save"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="Save" />
+    <item
+        android:id="@+id/menu_save_as"
+        android:title="Save As" />
+    <item
+        android:id="@+id/menu_reload"
+        android:icon="@android:drawable/ic_popup_sync"
+        android:title="Reload" />
+    <item
+        android:id="@+id/menu_close_folder"
+        android:title="Close Folder" />
+    <item
+        android:id="@+id/menu_close"
+        android:icon="@android:drawable/ic_menu_close_clear_cancel"
+        android:title="Close File" />
+</menu>

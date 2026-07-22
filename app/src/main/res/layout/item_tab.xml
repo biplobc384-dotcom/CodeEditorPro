@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layout_tab_root"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="12dp"
+    android:paddingEnd="8dp"
+    android:background="#2D2D2D"
+    android:layout_marginEnd="1dp">
+
+    <TextView
+        android:id="@+id/txt_tab_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="index.html"
+        android:textColor="#CCCCCC"
+        android:textSize="13sp"
+        android:maxLines="1" />
+
+    <ImageButton
+        android:id="@+id/btn_close_tab"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:padding="6dp"
+        android:scaleType="centerInside"
+        android:src="@android:drawable/ic_menu_close_clear_cancel"
+        android:contentDescription="Close Tab"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        app:tint="#888888" />
+
+</LinearLayout>

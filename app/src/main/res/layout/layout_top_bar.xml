@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.appbar.MaterialToolbar
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/top_bar"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:background="#F5F5F5"
+    android:elevation="4dp"
+    app:titleTextColor="#333333"
+    app:navigationIcon="@android:drawable/ic_menu_sort_by_size">
+
+    <!-- কাস্টম টাইটেল এবং আইকনগুলো -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <!-- ফাইলের নাম -->
+        <TextView
+            android:id="@+id/tv_file_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="untitled"
+            android:textColor="#333333"
+            android:textSize="16sp"
+            android:maxLines="1"
+            android:ellipsize="end"/>
+
+        <!-- রান/প্রিভিউ আইকন -->
+        <ImageButton
+            android:id="@+id/btn_menu_run"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_media_play"
+            app:tint="#4CAF50" />
+
+        <!-- লাইভ প্রিভিউ আইকন -->
+        <ImageButton
+            android:id="@+id/btn_menu_live"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_gallery"
+            app:tint="#555555" />
+
+
+        <!-- ফোল্ডার আইকন -->
+        <ImageButton
+            android:id="@+id/btn_menu_folder"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_view"
+            app:tint="#555555" />
+
+        <!-- পেন্সিল/এডিট আইকন -->
+        <ImageButton
+            android:id="@+id/btn_menu_edit"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_edit"
+            app:tint="#555555" />
+
+        <!-- থ্রি-ডট মেনু -->
+        <ImageButton
+            android:id="@+id/btn_menu_more"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_more"
+            app:tint="#555555" />
+
+    </LinearLayout>
+</com.google.android.material.appbar.MaterialToolbar>

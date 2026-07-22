@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/drawer_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <!-- স্ক্রিনের মূল অংশ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingTop="12dp"
+        android:fitsSystemWindows="true">
+
+        <!-- ১. সবার ওপরে টপ বার -->
+        <include
+            android:id="@+id/include_top_bar"
+            layout="@layout/layout_top_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- ২. ট্যাব বার (VS Code এর মতো) -->
+        <include
+            android:id="@+id/layout_tab_bar"
+            layout="@layout/layout_tab_bar" />
+
+        <!-- সার্চ প্যানেল (প্রয়োজন হলে দৃশ্যমান হবে) -->
+        <include
+            android:id="@+id/layout_search"
+            layout="@layout/layout_search" />
+
+        <!-- ৩. মূল কোড এডিটর এবং লাইভ প্রিভিউ -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/editor_container"
+                layout="@layout/layout_editor"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <View
+                android:id="@+id/split_divider"
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="#333333"
+                android:visibility="gone" />
+
+            <WebView
+                android:id="@+id/live_web_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+
+        <!-- ৪. কিবোর্ড শর্টকাট টুলবার (এটি এডিটরের নিচে থাকবে এবং কিবোর্ডের সাথে উপরে উঠবে) -->
+        <include
+            android:id="@+id/layout_keyboard_toolbar"
+            layout="@layout/layout_keyboard_toolbar" />
+
+        <!-- ৫. সবার নিচে বটম বার -->
+        <include
+            android:id="@+id/include_bottom_bar"
+            layout="@layout/layout_bottom_bar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+    </LinearLayout>
+
+    <!-- বাঁ-দিকের সাইডবার (Navigation Drawer) -->
+    <include
+        android:id="@+id/nav_drawer"
+        layout="@layout/layout_nav_drawer" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

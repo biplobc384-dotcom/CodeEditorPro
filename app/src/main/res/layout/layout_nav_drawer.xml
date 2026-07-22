@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/nav_drawer_layout"
+    android:layout_width="280dp"
+    android:layout_height="match_parent"
+    android:layout_gravity="start"
+    android:background="#252526"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="EXPLORER"
+            android:textColor="#CCCCCC"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btn_folder_up"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_menu_revert"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="#CCCCCC"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+
+    <TextView
+        android:id="@+id/tv_current_path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="No folder opened"
+        android:textColor="#888888"
+        android:textSize="12sp"
+        android:ellipsize="start"
+        android:singleLine="true" />
+
+
+    <!-- নতুন: ফোল্ডার ওপেন করার বাটন -->
+    <Button
+        android:id="@+id/btn_open_folder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Open Folder"
+        android:backgroundTint="#007ACC"
+        android:textColor="#FFFFFF" />
+
+    <!-- নতুন: ফাইলের লিস্ট দেখানোর জন্য RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_files"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp"
+        android:scrollbars="vertical" />
+
+    <!-- GitHub Section -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#444444"
+        android:layout_marginVertical="8dp" />
+
+    <Button
+        android:id="@+id/btn_nav_github"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="GitHub Sync"
+        android:backgroundTint="#24292e"
+        android:textColor="#FFFFFF"
+        android:drawableStart="@android:drawable/ic_menu_upload"
+        android:drawablePadding="8dp" />
+
+
+</LinearLayout>
